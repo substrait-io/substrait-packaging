@@ -9,7 +9,7 @@
 vcpkg_from_git(
     OUT_SOURCE_PATH SOURCE_PATH
     URL https://github.com/substrait-io/substrait-packaging
-    REF 4a11acb17b5a24b8d516b276b0adb9102a46729f) # cpp/substrait-antlr/v0.109.0
+    REF 79e09f278d5659bb844b48a9f53c1060e63dae71) # cpp/substrait-antlr/v0.109.1
 
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}/cpp/substrait-antlr"
