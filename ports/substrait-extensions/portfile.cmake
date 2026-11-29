@@ -4,7 +4,7 @@
 vcpkg_from_git(
     OUT_SOURCE_PATH SOURCE_PATH
     URL https://github.com/substrait-io/substrait-packaging
-    REF 7b5b67ce049b5b5796c23a2c0631499b8540fb1a) # cpp/substrait-extensions/v0.109.0
+    REF 45d80d0df982d60257b13f87e7bcd1d72413ebb2) # cpp/substrait-extensions/v0.109.1
 
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}/cpp/substrait-extensions"
