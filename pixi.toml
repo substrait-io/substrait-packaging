@@ -37,19 +37,19 @@ ruff = ">=0.17.4,<0.18"
 uv = ">=0.9.25,<1"
 # Required to run the forked ANTLR JAR for the Rust parser generation, and to
 # satisfy the Java build's Gradle toolchain (Java 21).
-openjdk = ">=21,<26"
+openjdk = ">=27,<28"
 # C++ packaging: build/test the generated CMake source packages. libprotobuf
 # provides the protobuf C++ library, headers, protoc and the CMake config used
 # by the substrait-protobuf package. The ANTLR C++ runtime is built
 # hermetically by the substrait-antlr package via FetchContent (no conda runtime
 # dep, so it builds identically on every platform and for downstream consumers).
-cmake = ">=3.24,<4"
-cxx-compiler = ">=1.7,<2"
+cmake = ">=4.5,<5"
+cxx-compiler = ">=2,<3"
 libprotobuf = ">=5"
 # C# packaging: build, test and pack the NuGet packages. The SDK also supplies
 # protoc and the C# protobuf plugin via the Grpc.Tools NuGet package, so no
 # separate protoc dependency is needed for the C# target.
-dotnet-sdk = ">=10,<11"
+dotnet-sdk = ">=11,<12"
 # Go packaging: runs protoc-gen-go (via `go run`, at the version in
 # go/substrait-protobuf/go.mod) during protobuf generation.
 go = ">=1.27,<2"
