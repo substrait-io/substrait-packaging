@@ -3,7 +3,7 @@
 vcpkg_from_git(
     OUT_SOURCE_PATH SOURCE_PATH
     URL https://github.com/substrait-io/substrait-packaging
-    REF 9f795e4109e49a333672f0ec43b0be3dd48bbc0c) # cpp/substrait-protobuf/v0.109.1
+    REF c3320643f96c98d63a58f4feef71221158dcae95) # cpp/substrait-protobuf/v0.110.0
 
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}/cpp/substrait-protobuf"
