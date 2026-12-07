@@ -76,15 +76,11 @@ jobs:
       # uses protox and does not need a protobuf compiler on PATH.
       - name: Build and Test substrait-prost with default features
         working-directory: rust/substrait-prost
-        env:
-          PROTOC: /nonexistent
         run: |
           cargo build
           cargo test
       - name: Build and Test substrait-prost with optional features
         working-directory: rust/substrait-prost
-        env:
-          PROTOC: /nonexistent
         run: |
           cargo build --features embed-descriptor,reflect,serde
           cargo test --features embed-descriptor,reflect,serde
