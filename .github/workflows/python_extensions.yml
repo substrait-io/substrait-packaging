@@ -135,7 +135,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.0
         with:
           # Pin uv version
-          version: "0.13.9"
+          version: "0.13.10"
       - name: Build
         run: uv build
       - name: Smoke Test (wheel)
