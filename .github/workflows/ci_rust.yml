@@ -61,10 +61,6 @@ jobs:
           pixi-version: v0.85.0
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
-      - name: Install protoc
-        uses: arduino/setup-protoc@v3
-        with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Attach substrait Spec Subtree
         run: ./scripts/attach_subtree.sh
       - name: Generate substrait-antlr
@@ -76,27 +72,18 @@ jobs:
           cargo test
       - name: Vendor substrait-prost
         run: pixi run rust-generate-prost
-      # The default feature set is what a downstream `cargo build` gets:
-      # `prost-build` locating `protoc` on `PATH`. The `protoc` and `protox`
-      # steps below both bypass that lookup, so without this step it is only
-      # ever exercised by the verification build inside `cargo publish`.
+      # The default feature set is what downstream `cargo build` gets; it
+      # uses protox and does not need a protobuf compiler on PATH.
       - name: Build and Test substrait-prost with default features
         working-directory: rust/substrait-prost
         run: |
           cargo build
           cargo test
-      - name: Build and Test substrait-prost with protoc
+      - name: Build and Test substrait-prost with optional features
         working-directory: rust/substrait-prost
         run: |
-          cargo build --features embed-descriptor,reflect,serde,protoc
-          cargo test --features embed-descriptor,reflect,serde,protoc
-      - name: Build and Test substrait-prost with protox
-        working-directory: rust/substrait-prost
-        env:
-          PROTOC: /nonexistent
-        run: |
-          cargo build --features embed-descriptor,reflect,serde,protox
-          cargo test --features embed-descriptor,reflect,serde,protox
+          cargo build --features embed-descriptor,reflect,serde
+          cargo test --features embed-descriptor,reflect,serde
       - name: Package substrait-extensions
         run: pixi run rust-generate-extensions
       - name: Build and Test substrait-extensions
