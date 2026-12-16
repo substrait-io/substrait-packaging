@@ -103,8 +103,8 @@ jobs:
       - name: Build and Test
         working-directory: rust/substrait-prost
         run: |
-          cargo build --features embed-descriptor,reflect,serde,protox
-          cargo test --features embed-descriptor,reflect,serde,protox
+          cargo build --features embed-descriptor,reflect,serde
+          cargo test --features embed-descriptor,reflect,serde
 
       - name: Commit Generated Code
         run: |
@@ -138,7 +138,9 @@ jobs:
           fetch-depth: 0
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
-      - name: Install protoc
+      # Existing release tags predate the protox-only build and may still need
+      # protoc when cargo publish verifies their package contents.
+      - name: Install protoc for existing release tags
         uses: arduino/setup-protoc@v3
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}

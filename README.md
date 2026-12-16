@@ -100,8 +100,8 @@ pixi run rust-generate-extensions
 
 The protobuf and extensions crates generate their Rust code at build time (with
 `prost-build` and `typify` respectively), so the generation scripts only vendor
-the spec inputs into the crate; building `substrait-prost` requires a protobuf
-compiler (`protoc` on the `PATH`, or the `protox` feature for a pure-Rust one).
+the spec inputs into the crate; `substrait-prost` compiles the vendored protos
+in-process with `protox`, so no external `protoc` is needed.
 The ANTLR parsers cannot be generated at build time (the Rust target needs a
 forked ANTLR build and Java), so they are committed by the generation script.
 

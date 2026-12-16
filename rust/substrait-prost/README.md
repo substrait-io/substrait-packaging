@@ -22,19 +22,18 @@ use substrait_prost::{Plan, Version};
 use substrait_prost::extensions::SimpleExtensionUrn;
 ```
 
-The Rust code is generated at build time with `prost-build` from the vendored
-`.proto` files, so a protobuf compiler is required. By default that is `protoc`
-on the `PATH`; enable the `protox` feature to compile with a pure-Rust compiler
-and no external toolchain, or the `protoc` feature to build and vendor `protoc`
-from source.
+The Rust code is generated at build time with `prost-build` and
+[`protox`](https://docs.rs/protox), a pure-Rust protobuf compiler. No external
+protobuf compiler is needed.
+If you previously enabled the `protox` or `protoc` feature, remove it from your
+dependency declaration; code generation is now automatic.
 
 ### Features
 
 - `serde` — derive `serde` `Serialize`/`Deserialize` for the proto types via
   [`pbjson`](https://docs.rs/pbjson), following the Protobuf JSON Mapping.
-- `protoc` — build and vendor `protoc` from source.
-- `protox` — compile the `.proto` files with [`protox`](https://docs.rs/protox),
-  a pure-Rust protobuf compiler (used by docs.rs).
+- `reflect` — derive `prost_reflect::ReflectMessage` for runtime protobuf
+  introspection. Implies `embed-descriptor`.
 - `embed-descriptor` — embed the protobuf file descriptor set
   (`FILE_DESCRIPTOR_SET`) for reflection.
 
