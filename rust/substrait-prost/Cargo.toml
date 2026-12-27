@@ -28,12 +28,6 @@ embed-descriptor = []
 # protobuf introspection against the embedded descriptor set. Implies
 # `embed-descriptor`, which the generated reflection code reads at runtime.
 reflect = ["dep:prost-reflect", "dep:prost-reflect-build", "embed-descriptor"]
-# Build and vendor protoc from source for a consistent compiler across
-# platforms
-protoc = ["dep:protobuf-src"]
-# Use the pure-Rust `protox` compiler instead of `protoc`, so no external
-# toolchain is required (used by docs.rs).
-protox = ["dep:protox"]
 # Serialize and deserialize implementations for proto types using `pbjson`,
 # following the Protobuf JSON Mapping.
 serde = ["dep:pbjson", "dep:pbjson-build", "dep:pbjson-types", "dep:serde", "dep:serde_json"]
@@ -55,12 +49,8 @@ serde_json = { version = "1.0.145", optional = true }
 pbjson-build = { version = "0.9.0", optional = true }
 prost-build = { version = "0.14.1", default-features = false }
 prost-reflect-build = { version = "0.16.0", optional = true }
-protobuf-src = { version = "2.1.1", optional = true }
-protox = { version = "0.10.0", optional = true }
+protox = "0.10.0"
 walkdir = "2.5.0"
 
 [dev-dependencies]
 prost = "0.14.1"
-
-[package.metadata.docs.rs]
-features = ["protox"]
