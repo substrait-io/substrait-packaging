@@ -1,0 +1,19 @@
+**/target
+**/.gradle
+**/.idea
+**/build
+gen
+/tests/parser/antlr_parser/
+/tests/type/antlr_parser/
+/tests/antlr_go/
+__pycache__
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# uv virtual environment
+.venv
+
+# commitlint toolchain (see package.json)
+node_modules/
