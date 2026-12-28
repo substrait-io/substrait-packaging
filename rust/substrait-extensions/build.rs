@@ -18,7 +18,7 @@ const TEXT_ROOT: &str = "text";
 /// `simple_extensions_schema.yaml`, `dialect_schema.yaml`).
 fn text(out_dir: &Path) -> Result<(), Box<dyn Error>> {
     use heck::ToSnakeCase;
-    use schemars::schema::{RootSchema, Schema};
+    use schemars::schema::{InstanceType, RootSchema, Schema, SchemaObject};
     use typify::{
         typespace::{settings::ContainerType, TypespaceTrait},
         TypeSpace, TypeSpaceSettings,
@@ -43,7 +43,7 @@ fn text(out_dir: &Path) -> Result<(), Box<dyn Error>> {
             println!("cargo:rerun-if-changed={}", entry.display());
         })
     {
-        let schema = yaml_serde::from_reader::<_, RootSchema>(File::open(&schema_path)?)?;
+        let mut schema = yaml_serde::from_reader::<_, RootSchema>(File::open(&schema_path)?)?;
         let metadata = schema.schema.metadata.as_ref();
         let id = metadata
             .and_then(|metadata| metadata.id.as_ref())
@@ -63,6 +63,31 @@ fn text(out_dir: &Path) -> Result<(), Box<dyn Error>> {
                     schema_path.display()
                 )
             });
+        if title == "simple_extensions" {
+            // The spec declares maxset as `number`, which typify maps to f64.
+            // A set cardinality needs exact integers, including above 2^53.
+            // Refine only this definition for Rust code generation, retaining
+            // the Maxset newtype and leaving the vendored/exposed schema intact.
+            let maxset = schema
+                .definitions
+                .get_mut("maxset")
+                .expect("simple_extensions must define maxset");
+            assert_eq!(
+                *maxset,
+                Schema::Object(SchemaObject {
+                    instance_type: Some(InstanceType::Number.into()),
+                    ..Default::default()
+                }),
+                "the upstream maxset schema changed; revisit the Rust integer override"
+            );
+            *maxset = Schema::Object(SchemaObject {
+                instance_type: Some(InstanceType::Integer.into()),
+                // Use a format rather than numeric bounds: schemars stores
+                // bounds as f64, which cannot represent u64::MAX exactly.
+                format: Some("uint64".into()),
+                ..Default::default()
+            });
+        }
         let mut type_space = TypeSpace::new(TypeSpaceSettings::default().map_typespace_settings(
             |settings| {
                 settings
