@@ -40,6 +40,24 @@ let arithmetic = &EXTENSIONS["functions_arithmetic"];
 
 Examples are **not** catalog entries: their URNs use the `extension:org.example:` owner rather than `extension:io.substrait:`, they are deliberately absent from the extension lookups, and their contents and URNs may change without a deprecation cycle. They ship as fixtures for exercising an extension parser against the corners of the simple-extension schema.
 
+### Integer maxset values
+
+`text::simple_extensions::Maxset` stores a `u64`, preserving non-negative integer
+cardinalities exactly through `u64::MAX`, including values above `2^53`. It
+serializes as an integer and accepts integer YAML/JSON syntax. Negative values,
+fractions, values above `u64::MAX`, and floating-point syntax such as `2.0` or
+`2e0` are rejected. Zero is representable; consumers remain responsible for any
+additional function-specific constraints.
+
+This changes the public tuple field, `Deref` target, and numeric conversions from
+`f64` to `u64`; callers constructing `Maxset(2.0)` must use `Maxset(2)` instead.
+String parsing also uses integer syntax. The upstream schema currently declares
+`maxset` as `number`: `build.rs` refines only that definition in memory for Rust
+generation. The vendored schema and `text::SIMPLE_EXTENSIONS_SCHEMA` remain
+unchanged, so schema validation alone is more permissive than this Rust type.
+This override requires no upstream schema change. Downstream users need a crate
+release containing this fix (or a local Cargo path override) to get exact parsing.
+
 ## Generation and Publishing
 
 Code generation and publishing is handled in the
